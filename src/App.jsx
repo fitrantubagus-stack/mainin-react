@@ -6,9 +6,21 @@ import Categories from './pages/Categories';
 import MyLibrary from './pages/MyLibrary';
 import MyBag from './pages/MyBag';
 import TrailerModal from './components/TrailerModal';
+import AccountSettingsModal from './components/AccountSettingsModal';
 
 const LIB_KEY = 'mainin_library_v1';
 const BAG_KEY = 'mainin_bag_v1';
+const PROFILE_KEY = 'mainin_profile_v1';
+
+const DEFAULT_PROFILE = {
+  name: 'Tubagus',
+  tier: 'Pro Player',
+  email: 'fitrantubagus@gmail.com',
+  region: 'Indonesia (IDR)',
+  accent: 'violet',
+  notifications: true,
+  autoplayTrailer: true,
+};
 
 export default function App() {
   const [games, setGames] = useState([]);
@@ -18,7 +30,17 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [trailerGame, setTrailerGame] = useState(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [toast, setToast] = useState('');
+
+  const [profile, setProfile] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+      return saved && typeof saved === 'object' ? { ...DEFAULT_PROFILE, ...saved } : DEFAULT_PROFILE;
+    } catch {
+      return DEFAULT_PROFILE;
+    }
+  });
 
   const [libraryIds, setLibraryIds] = useState(() => {
     try {
@@ -59,6 +81,12 @@ export default function App() {
       localStorage.setItem(BAG_KEY, JSON.stringify(bagItems));
     } catch {}
   }, [bagItems]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    } catch {}
+  }, [profile]);
 
   const notify = (msg) => {
     setToast(msg);
@@ -105,6 +133,18 @@ export default function App() {
 
   const handleClearBag = () => setBagItems([]);
 
+  const handleSaveProfile = (nextProfile) => {
+    setProfile(nextProfile);
+    notify('Account settings saved');
+  };
+
+  const handleResetAll = () => {
+    setProfile(DEFAULT_PROFILE);
+    setLibraryIds([]);
+    setBagItems([]);
+    notify('Demo data & profile reset to defaults');
+  };
+
   const bagCount = bagItems.reduce((sum, item) => sum + item.qty, 0);
   const bagIds = bagItems.map((item) => item.id);
 
@@ -130,6 +170,8 @@ export default function App() {
           bagCount={bagCount}
           quickSearch={searchQuery}
           onQuickSearchChange={setSearchQuery}
+          profile={profile}
+          onOpenSettings={() => setSettingsOpen(true)}
         />
 
         <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
@@ -207,6 +249,15 @@ export default function App() {
         onClose={() => setTrailerGame(null)}
         onToggleLibrary={handleToggleLibrary}
         onAddToBag={handleAddToBag}
+      />
+
+      {/* Account Settings Modal */}
+      <AccountSettingsModal
+        open={settingsOpen}
+        profile={profile}
+        onClose={() => setSettingsOpen(false)}
+        onSave={handleSaveProfile}
+        onResetAll={handleResetAll}
       />
 
       {/* Toast Notification */}

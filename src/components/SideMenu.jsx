@@ -5,13 +5,13 @@ import {
   ShoppingBag,
   PanelLeftClose,
   PanelLeftOpen,
-  Gamepad2,
   Swords,
   Flame,
   Crosshair,
   Car,
   Sparkles,
 } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 const GENRE_SHORTCUTS = [
   { id: 'All', label: 'All Games', icon: Sparkles },
@@ -52,15 +52,13 @@ export default function SideMenu({
             <button
               type="button"
               onClick={() => onSelectSection('home')}
-              className="flex items-center gap-2.5 text-left"
+              className="group flex items-center gap-2.5 text-left"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cgpurple text-white shadow-lg shadow-cgpurple/30">
-                <Gamepad2 className="h-5 w-5 stroke-[2.3]" />
-              </span>
+              <BrandLogo className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-105" />
               {!collapsed && (
                 <div className="leading-none">
                   <span className="font-display text-2xl font-bold tracking-wide text-white">MAININ</span>
-                  <span className="block text-[10px] font-semibold uppercase tracking-widest text-cglight">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
                     Game Store
                   </span>
                 </div>
