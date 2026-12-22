@@ -1,8 +1,41 @@
-import { ArrowRight, Flame, Sparkles } from 'lucide-react';
+import { ArrowRight, Flame, Sparkles, Swords, Crosshair, Car, Zap } from 'lucide-react';
 import GameSwiper from '../components/GameSwiper';
 import GameCard from '../components/GameCard';
 
-const QUICK_GENRES = ['All', 'RPG', 'Action', 'FPS', 'Racing'];
+const MOOD_COLLECTIONS = [
+  {
+    genre: 'RPG',
+    title: 'Boss Rush & Open World',
+    sub: 'Epic RPG Adventures',
+    icon: Swords,
+    grad: 'from-violet-600/35 via-panel to-panel hover:border-violet-400/60',
+    iconCls: 'bg-violet-500/20 text-violet-300',
+  },
+  {
+    genre: 'Action',
+    title: 'High-Octane Action',
+    sub: 'Cinematic Combat',
+    icon: Zap,
+    grad: 'from-orange-500/30 via-panel to-panel hover:border-orange-400/60',
+    iconCls: 'bg-orange-500/20 text-orange-300',
+  },
+  {
+    genre: 'FPS',
+    title: 'Tactical Shooters',
+    sub: 'Competitive Arena',
+    icon: Crosshair,
+    grad: 'from-cyan-500/30 via-panel to-panel hover:border-cyan-400/60',
+    iconCls: 'bg-cyan-500/20 text-cyan-300',
+  },
+  {
+    genre: 'Racing',
+    title: 'Turbo Street Racing',
+    sub: 'Full Throttle',
+    icon: Car,
+    grad: 'from-lime-400/25 via-panel to-panel hover:border-acidlime/60',
+    iconCls: 'bg-acidlime/15 text-acidlime',
+  },
+];
 
 export default function Home({
   games,
@@ -10,6 +43,7 @@ export default function Home({
   bagIds,
   onToggleLibrary,
   onAddToBag,
+  onWatchTrailer,
   onExploreAll,
   onSelectGenre,
 }) {
@@ -27,18 +61,27 @@ export default function Home({
         onAddToBag={onAddToBag}
       />
 
-      {/* Quick Genre Bar */}
-      <div className="flex flex-wrap items-center gap-2">
-        {QUICK_GENRES.map((genre) => (
-          <button
-            key={genre}
-            type="button"
-            onClick={() => onSelectGenre(genre)}
-            className="rounded-full border border-white/10 bg-panel px-4 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-cgpurple hover:bg-cgpurple hover:text-white"
-          >
-            {genre === 'All' ? 'All Games' : genre}
-          </button>
-        ))}
+      {/* CrazyGames-Style Mood / Collection Gradient Strip */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {MOOD_COLLECTIONS.map((m) => {
+          const Icon = m.icon;
+          return (
+            <button
+              key={m.genre}
+              type="button"
+              onClick={() => onSelectGenre(m.genre)}
+              className={`group flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-gradient-to-r p-3.5 text-left transition duration-200 hover:-translate-y-0.5 ${m.grad}`}
+            >
+              <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition group-hover:scale-110 ${m.iconCls}`}>
+                <Icon className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-extrabold text-white sm:text-sm">{m.title}</p>
+                <p className="truncate text-[11px] text-zinc-400">{m.sub}</p>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {/* Rail 1: Trending Now */}
@@ -69,17 +112,18 @@ export default function Home({
               inBag={bagIds.includes(game.id)}
               onToggleLibrary={onToggleLibrary}
               onAddToBag={onAddToBag}
+              onWatchTrailer={onWatchTrailer}
             />
           ))}
         </div>
       </section>
 
-      {/* Rail 2: Top Deals & Picks */}
+      {/* Rail 2: Top Picks & Deals */}
       {moreGames.length > 0 && (
         <section>
           <div className="mb-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-cglight" />
+              <Sparkles className="h-5 w-5 text-acidlime" />
               <h2 className="font-display text-3xl font-bold tracking-wide text-white">
                 Top Picks &amp; Deals
               </h2>
@@ -103,6 +147,7 @@ export default function Home({
                 inBag={bagIds.includes(game.id)}
                 onToggleLibrary={onToggleLibrary}
                 onAddToBag={onAddToBag}
+                onWatchTrailer={onWatchTrailer}
               />
             ))}
           </div>

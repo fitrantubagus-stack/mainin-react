@@ -15,6 +15,7 @@ export default function Categories({
   bagIds,
   onToggleLibrary,
   onAddToBag,
+  onWatchTrailer,
 }) {
   const [sortBy, setSortBy] = useState('featured');
 
@@ -105,6 +106,7 @@ export default function Categories({
               inBag={bagIds.includes(game.id)}
               onToggleLibrary={onToggleLibrary}
               onAddToBag={onAddToBag}
+              onWatchTrailer={onWatchTrailer}
             />
           ))}
         </div>

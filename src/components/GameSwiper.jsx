@@ -19,7 +19,13 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
   };
 
   return (
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div className="relative">
+      {/* Subtle Animated Violet Ambient Spotlight */}
+      <div
+        className="spotlight-glow pointer-events-none absolute -inset-x-4 -top-6 -z-10 h-64 rounded-full bg-cgpurple/20 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
       {/* Main Hero Spotlight Swiper */}
       <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-panel xl:col-span-8">
         <Swiper
@@ -113,7 +119,7 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
                             <button
                               type="button"
                               onClick={() => onAddToBag(game)}
-                              className="inline-flex items-center gap-2 rounded-full bg-cgpurple px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-cgpurple/35 transition hover:bg-cglight"
+                              className="inline-flex items-center gap-2 rounded-full bg-acidlime px-6 py-2.5 text-sm font-extrabold text-obsidian shadow-lg shadow-acidlime/20 transition hover:bg-white"
                             >
                               <ShoppingBag className="h-4 w-4" />
                               Order Now
@@ -122,7 +128,7 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
                             <button
                               type="button"
                               onClick={() => toggleTrailer(game.id)}
-                              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-obsidian/65 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cglight hover:bg-cgpurple/25"
+                              className="inline-flex items-center gap-2 rounded-full border border-cglight/45 bg-cgpurple/30 px-4 py-2.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-acidlime hover:bg-cgpurple"
                             >
                               <Play className="h-4 w-4 fill-current" />
                               Watch Trailer
@@ -212,6 +218,7 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
           );
         })}
       </div>
+    </div>
     </div>
   );
 }

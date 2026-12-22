@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import Categories from './pages/Categories';
 import MyLibrary from './pages/MyLibrary';
 import MyBag from './pages/MyBag';
+import TrailerModal from './components/TrailerModal';
 
 const LIB_KEY = 'mainin_library_v1';
 const BAG_KEY = 'mainin_bag_v1';
@@ -16,6 +17,7 @@ export default function App() {
   const [selectedGenre, setSelectedGenre] = useState('All');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [trailerGame, setTrailerGame] = useState(null);
   const [toast, setToast] = useState('');
 
   const [libraryIds, setLibraryIds] = useState(() => {
@@ -146,6 +148,7 @@ export default function App() {
                   bagIds={bagIds}
                   onToggleLibrary={handleToggleLibrary}
                   onAddToBag={handleAddToBag}
+                  onWatchTrailer={setTrailerGame}
                   onExploreAll={() => {
                     setSelectedGenre('All');
                     setActiveSection('categories');
@@ -165,6 +168,7 @@ export default function App() {
                   bagIds={bagIds}
                   onToggleLibrary={handleToggleLibrary}
                   onAddToBag={handleAddToBag}
+                  onWatchTrailer={setTrailerGame}
                 />
               )}
 
@@ -175,6 +179,7 @@ export default function App() {
                   bagIds={bagIds}
                   onToggleLibrary={handleToggleLibrary}
                   onAddToBag={handleAddToBag}
+                  onWatchTrailer={setTrailerGame}
                   onBrowse={() => setActiveSection('categories')}
                 />
               )}
@@ -193,6 +198,16 @@ export default function App() {
           )}
         </main>
       </div>
+
+      {/* Global Cinema Trailer Modal */}
+      <TrailerModal
+        game={trailerGame}
+        inLibrary={trailerGame ? libraryIds.includes(trailerGame.id) : false}
+        inBag={trailerGame ? bagIds.includes(trailerGame.id) : false}
+        onClose={() => setTrailerGame(null)}
+        onToggleLibrary={handleToggleLibrary}
+        onAddToBag={handleAddToBag}
+      />
 
       {/* Toast Notification */}
       {toast && (

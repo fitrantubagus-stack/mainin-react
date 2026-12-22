@@ -11,16 +11,16 @@
 
   body {
     font-family: "Albert Sans", system-ui, -apple-system, sans-serif;
-    caret-color: #8668FF;
+    caret-color: #C6FF00;
   }
 
   ::selection {
-    background-color: #6842FF;
-    color: #FFFFFF;
+    background-color: #C6FF00;
+    color: #0C0D14;
   }
 
   :focus-visible {
-    outline: 2px solid #8668FF;
+    outline: 2px solid #C6FF00;
     outline-offset: 2px;
   }
 }
@@ -32,7 +32,7 @@
 @keyframes sectionEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -41,18 +41,48 @@
 }
 
 .section-enter {
-  animation: sectionEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sectionEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* CrazyGames-inspired crisp tile hover ring */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-pop {
+  animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes spotlightBreath {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+}
+
+.spotlight-glow {
+  animation: spotlightBreath 6s ease-in-out infinite;
+}
+
+/* CrazyGames-inspired crisp tile hover ring + elevation */
 .cg-tile {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease;
 }
 
 .cg-tile:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.015);
   border-color: #6842FF;
-  box-shadow: 0 12px 28px -8px rgba(104, 66, 255, 0.35);
+  box-shadow: 0 16px 32px -10px rgba(104, 66, 255, 0.45);
 }
 
 ::-webkit-scrollbar {
@@ -68,4 +98,15 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #6842FF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-glow,
+  .section-enter,
+  .modal-pop {
+    animation: none !important;
+  }
+  .cg-tile:hover {
+    transform: none;
+  }
 }

@@ -7,6 +7,7 @@ export default function MyLibrary({
   bagIds,
   onToggleLibrary,
   onAddToBag,
+  onWatchTrailer,
   onBrowse,
 }) {
   const savedGames = games.filter((g) => libraryIds.includes(g.id));
@@ -25,6 +26,7 @@ export default function MyLibrary({
               inBag={bagIds.includes(game.id)}
               onToggleLibrary={onToggleLibrary}
               onAddToBag={onAddToBag}
+              onWatchTrailer={onWatchTrailer}
             />
           ))}
         </div>
