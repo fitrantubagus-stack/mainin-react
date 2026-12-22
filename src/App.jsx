@@ -1,0 +1,195 @@
+import { useState, useEffect } from 'react';
+import SideMenu from './components/SideMenu';
+import Header from './components/Header';
+import Home from './pages/Home';
+import Categories from './pages/Categories';
+import MyLibrary from './pages/MyLibrary';
+import MyBag from './pages/MyBag';
+
+const LIB_KEY = 'mainin_library_v1';
+const BAG_KEY = 'mainin_bag_v1';
+
+export default function App() {
+  const [games, setGames] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [activeSection, setActiveSection] = useState('home');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [toast, setToast] = useState('');
+
+  const [libraryIds, setLibraryIds] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LIB_KEY) || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [bagItems, setBagItems] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(BAG_KEY) || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    fetch('/api/gamesData.json')
+      .then((res) => res.json())
+      .then((data) => {
+        setGames(Array.isArray(data) ? data : []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LIB_KEY, JSON.stringify(libraryIds));
+    } catch {}
+  }, [libraryIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(BAG_KEY, JSON.stringify(bagItems));
+    } catch {}
+  }, [bagItems]);
+
+  const notify = (msg) => {
+    setToast(msg);
+    setTimeout(() => {
+      setToast((prev) => (prev === msg ? '' : prev));
+    }, 2400);
+  };
+
+  const handleToggleLibrary = (game) => {
+    setLibraryIds((prev) => {
+      const exists = prev.includes(game.id);
+      notify(exists ? `Removed "${game.title}" from Library` : `Saved "${game.title}" to My Library`);
+      return exists ? prev.filter((id) => id !== game.id) : [...prev, game.id];
+    });
+  };
+
+  const handleAddToBag = (game) => {
+    setBagItems((prev) => {
+      const found = prev.find((item) => item.id === game.id);
+      if (found) {
+        return prev.map((item) => (item.id === game.id ? { ...item, qty: item.qty + 1 } : item));
+      }
+      return [...prev, { id: game.id, qty: 1 }];
+    });
+    notify(`Added "${game.title}" to My Bag`);
+  };
+
+  const handleUpdateQty = (id, delta) => {
+    setBagItems((prev) =>
+      prev
+        .map((item) => (item.id === id ? { ...item, qty: item.qty + delta } : item))
+        .filter((item) => item.qty > 0)
+    );
+  };
+
+  const handleRemoveFromBag = (id) => {
+    setBagItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleClearBag = () => setBagItems([]);
+
+  const bagCount = bagItems.reduce((sum, item) => sum + item.qty, 0);
+  const bagIds = bagItems.map((item) => item.id);
+
+  return (
+    <div className="flex min-h-screen bg-obsidian text-zinc-100">
+      <SideMenu
+        activeSection={activeSection}
+        onSelectSection={setActiveSection}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+        libraryCount={libraryIds.length}
+        bagCount={bagCount}
+      />
+
+      <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
+        <Header
+          activeSection={activeSection}
+          onSelectSection={setActiveSection}
+          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+          libraryCount={libraryIds.length}
+          bagCount={bagCount}
+          quickSearch={searchQuery}
+          onQuickSearchChange={setSearchQuery}
+        />
+
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+          {loading ? (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[1, 2, 3, 4].map((n) => (
+                <div key={n} className="h-64 animate-pulse rounded-2xl bg-panel" />
+              ))}
+            </div>
+          ) : (
+            <>
+              {activeSection === 'home' && (
+                <Home
+                  games={games}
+                  libraryIds={libraryIds}
+                  bagIds={bagIds}
+                  onToggleLibrary={handleToggleLibrary}
+                  onAddToBag={handleAddToBag}
+                  onExploreAll={() => setActiveSection('categories')}
+                />
+              )}
+
+              {activeSection === 'categories' && (
+                <Categories
+                  games={games}
+                  searchQuery={searchQuery}
+                  onSearchChange={setSearchQuery}
+                  libraryIds={libraryIds}
+                  bagIds={bagIds}
+                  onToggleLibrary={handleToggleLibrary}
+                  onAddToBag={handleAddToBag}
+                />
+              )}
+
+              {activeSection === 'library' && (
+                <MyLibrary
+                  games={games}
+                  libraryIds={libraryIds}
+                  bagIds={bagIds}
+                  onToggleLibrary={handleToggleLibrary}
+                  onAddToBag={handleAddToBag}
+                  onBrowse={() => setActiveSection('categories')}
+                />
+              )}
+
+              {activeSection === 'bag' && (
+                <MyBag
+                  games={games}
+                  bagItems={bagItems}
+                  onUpdateQty={handleUpdateQty}
+                  onRemoveFromBag={handleRemoveFromBag}
+                  onClearBag={handleClearBag}
+                  onBrowse={() => setActiveSection('categories')}
+                />
+              )}
+            </>
+          )}
+        </main>
+      </div>
+
+      {/* Live Toast Notification */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 right-5 z-50 rounded-full border border-cyanpop/40 bg-elevated px-5 py-3 text-xs font-semibold text-white shadow-xl md:bottom-6"
+        >
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}
