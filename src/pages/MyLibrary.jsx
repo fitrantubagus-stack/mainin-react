@@ -13,8 +13,10 @@ export default function MyLibrary({
 
   return (
     <div className="section-enter space-y-6">
+      <h1 className="font-display text-3xl font-bold tracking-wide text-white">My Library</h1>
+
       {savedGames.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {savedGames.map((game) => (
             <GameCard
               key={game.id}
@@ -38,7 +40,7 @@ export default function MyLibrary({
           <button
             type="button"
             onClick={onBrowse}
-            className="mt-6 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-obsidian transition hover:bg-cyanpop"
+            className="mt-6 rounded-full bg-cgpurple px-6 py-2.5 text-xs font-bold text-white transition hover:bg-cglight"
           >
             Explore Games
           </button>

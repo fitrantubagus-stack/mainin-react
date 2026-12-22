@@ -13,6 +13,7 @@ export default function App() {
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState('home');
+  const [selectedGenre, setSelectedGenre] = useState('All');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [toast, setToast] = useState('');
@@ -36,7 +37,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    fetch('/api/gamesData.json')
+    fetch('./api/gamesData.json')
       .then((res) => res.json())
       .then((data) => {
         setGames(Array.isArray(data) ? data : []);
@@ -62,6 +63,11 @@ export default function App() {
     setTimeout(() => {
       setToast((prev) => (prev === msg ? '' : prev));
     }, 2400);
+  };
+
+  const handleSelectGenre = (genre) => {
+    setSelectedGenre(genre);
+    setActiveSection('categories');
   };
 
   const handleToggleLibrary = (game) => {
@@ -104,7 +110,9 @@ export default function App() {
     <div className="flex min-h-screen bg-obsidian text-zinc-100">
       <SideMenu
         activeSection={activeSection}
+        selectedGenre={selectedGenre}
         onSelectSection={setActiveSection}
+        onSelectGenre={handleSelectGenre}
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         libraryCount={libraryIds.length}
@@ -122,11 +130,11 @@ export default function App() {
           onQuickSearchChange={setSearchQuery}
         />
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
           {loading ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="h-64 animate-pulse rounded-2xl bg-panel" />
+                <div key={n} className="h-60 animate-pulse rounded-2xl bg-panel" />
               ))}
             </div>
           ) : (
@@ -138,13 +146,19 @@ export default function App() {
                   bagIds={bagIds}
                   onToggleLibrary={handleToggleLibrary}
                   onAddToBag={handleAddToBag}
-                  onExploreAll={() => setActiveSection('categories')}
+                  onExploreAll={() => {
+                    setSelectedGenre('All');
+                    setActiveSection('categories');
+                  }}
+                  onSelectGenre={handleSelectGenre}
                 />
               )}
 
               {activeSection === 'categories' && (
                 <Categories
                   games={games}
+                  selectedGenre={selectedGenre}
+                  onSelectGenre={setSelectedGenre}
                   searchQuery={searchQuery}
                   onSearchChange={setSearchQuery}
                   libraryIds={libraryIds}
@@ -172,7 +186,7 @@ export default function App() {
                   onUpdateQty={handleUpdateQty}
                   onRemoveFromBag={handleRemoveFromBag}
                   onClearBag={handleClearBag}
-                  onBrowse={() => setActiveSection('categories')}
+                  onBrowse={() => setActiveSection('home')}
                 />
               )}
             </>
@@ -180,12 +194,11 @@ export default function App() {
         </main>
       </div>
 
-      {/* Live Toast Notification */}
+      {/* Toast Notification */}
       {toast && (
         <div
           role="status"
-          aria-live="polite"
-          className="fixed bottom-20 right-5 z-50 rounded-full border border-cyanpop/40 bg-elevated px-5 py-3 text-xs font-semibold text-white shadow-xl md:bottom-6"
+          className="fixed bottom-20 right-5 z-50 rounded-full border border-cgpurple/40 bg-navbg/95 px-5 py-2.5 text-xs font-semibold text-white shadow-xl shadow-cgpurple/20 backdrop-blur-md md:bottom-6"
         >
           {toast}
         </div>

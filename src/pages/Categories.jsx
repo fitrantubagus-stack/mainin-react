@@ -7,6 +7,8 @@ const GENRES = ['All', 'RPG', 'Action', 'FPS', 'Racing'];
 
 export default function Categories({
   games,
+  selectedGenre,
+  onSelectGenre,
   searchQuery,
   onSearchChange,
   libraryIds,
@@ -14,7 +16,6 @@ export default function Categories({
   onToggleLibrary,
   onAddToBag,
 }) {
-  const [selectedGenre, setSelectedGenre] = useState('All');
   const [sortBy, setSortBy] = useState('featured');
 
   const filteredGames = useMemo(() => {
@@ -42,7 +43,6 @@ export default function Categories({
 
   return (
     <div className="section-enter space-y-6">
-      {/* Filter Pills + Search + Sort */}
       <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-panel p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter genre game">
           {GENRES.map((genre) => {
@@ -53,10 +53,10 @@ export default function Categories({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setSelectedGenre(genre)}
+                onClick={() => onSelectGenre(genre)}
                 className={`rounded-full px-4 py-2 text-xs font-bold transition ${
                   active
-                    ? 'bg-cyanpop text-obsidian'
+                    ? 'bg-cgpurple text-white shadow-md shadow-cgpurple/30'
                     : 'bg-elevated text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -74,11 +74,11 @@ export default function Categories({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Cari judul atau genre..."
-              className="w-full rounded-xl border border-white/10 bg-obsidian py-2 pl-10 pr-3 text-xs text-white placeholder-zinc-400 focus:border-cyanpop focus:outline-none"
+              className="w-full rounded-full border border-white/10 bg-obsidian py-2 pl-10 pr-3 text-xs text-white placeholder-zinc-400 focus:border-cgpurple focus:outline-none"
             />
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-obsidian px-3 py-2">
+          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-obsidian px-3.5 py-2">
             <SlidersHorizontal className="h-3.5 w-3.5 text-zinc-400" />
             <select
               value={sortBy}
@@ -95,9 +95,8 @@ export default function Categories({
         </div>
       </div>
 
-      {/* Results Grid */}
       {filteredGames.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {filteredGames.map((game) => (
             <GameCard
               key={game.id}
@@ -118,10 +117,10 @@ export default function Categories({
           <button
             type="button"
             onClick={() => {
-              setSelectedGenre('All');
+              onSelectGenre('All');
               onSearchChange('');
             }}
-            className="mt-5 rounded-xl bg-cyanpop px-5 py-2.5 text-xs font-bold text-obsidian transition hover:bg-white"
+            className="mt-5 rounded-full bg-cgpurple px-5 py-2.5 text-xs font-bold text-white transition hover:bg-cglight"
           >
             Reset Filter
           </button>

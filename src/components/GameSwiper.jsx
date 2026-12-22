@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
-import { Play, X, ShoppingBag, Heart, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, X, ShoppingBag, Heart, ChevronLeft, ChevronRight, Flame } from 'lucide-react';
 import { formatRp, getFinalPrice } from '../utils/format';
 
 import 'swiper/css';
@@ -20,8 +20,8 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
 
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-      {/* Main Hero Swiper Stage */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-panel xl:col-span-9">
+      {/* Main Hero Spotlight Swiper */}
+      <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-panel xl:col-span-8">
         <Swiper
           modules={[Autoplay, Navigation]}
           spaceBetween={0}
@@ -35,7 +35,7 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
             setActiveIdx(swiper.realIndex);
             setPlayingTrailerId(null);
           }}
-          className="h-[420px] sm:h-[460px] lg:h-[500px]"
+          className="h-[380px] sm:h-[430px] lg:h-[460px]"
         >
           {games.map((game) => {
             const isVideoActive = playingTrailerId === game.id;
@@ -57,7 +57,7 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
                       <button
                         type="button"
                         onClick={() => setPlayingTrailerId(null)}
-                        className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-rose-600"
+                        className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/85 px-4 py-2 text-xs font-bold text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-rose-600"
                       >
                         <X className="h-4 w-4" />
                         Tutup Trailer
@@ -70,35 +70,37 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
                         alt={game.title}
                         className="h-full w-full object-cover object-center"
                       />
-                      {/* Clean directional gradient scrim for sharp legibility */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent" />
-                      <div className="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/40 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/45 to-transparent" />
 
-                      {/* Slide Content Overlay */}
-                      <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-6 sm:p-8 lg:p-10">
-                        <div className="max-w-xl">
+                      <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-5 sm:p-8">
+                        <div className="max-w-lg">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#FF5E3A] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                              <Flame className="h-3 w-3" />
+                              Featured
+                            </span>
+                            <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-md">
                               {game.category}
                             </span>
                             {game.discount > 0 && (
-                              <span className="rounded-md bg-cyanpop px-2.5 py-1 font-mono text-[11px] font-bold text-obsidian">
+                              <span className="rounded-full bg-cgpurple px-2.5 py-0.5 font-mono text-[11px] font-bold text-white">
                                 -{Math.round(game.discount * 100)}%
                               </span>
                             )}
                           </div>
 
-                          <h2 className="mt-3 font-display text-4xl font-bold leading-none tracking-wide text-white sm:text-5xl">
+                          <h2 className="mt-2.5 font-display text-4xl font-bold leading-none tracking-wide text-white sm:text-5xl">
                             {game.title}
                           </h2>
 
-                          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-zinc-300">
+                          <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-zinc-200 sm:text-sm">
                             {game.description}
                           </p>
 
-                          <div className="mt-4 flex items-baseline gap-3">
+                          <div className="mt-3.5 flex items-baseline gap-2.5">
                             {game.discount > 0 && (
-                              <span className="font-mono text-sm text-zinc-400 line-through tabular-nums">
+                              <span className="font-mono text-xs text-zinc-400 line-through tabular-nums">
                                 {formatRp(game.price)}
                               </span>
                             )}
@@ -107,11 +109,11 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
                             </span>
                           </div>
 
-                          <div className="mt-5 flex flex-wrap items-center gap-3">
+                          <div className="mt-4 flex flex-wrap items-center gap-2.5">
                             <button
                               type="button"
                               onClick={() => onAddToBag(game)}
-                              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-obsidian transition hover:bg-cyanpop"
+                              className="inline-flex items-center gap-2 rounded-full bg-cgpurple px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-cgpurple/35 transition hover:bg-cglight"
                             >
                               <ShoppingBag className="h-4 w-4" />
                               Order Now
@@ -120,7 +122,7 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
                             <button
                               type="button"
                               onClick={() => toggleTrailer(game.id)}
-                              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyanpop hover:bg-cyanpop/20"
+                              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-obsidian/65 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cglight hover:bg-cgpurple/25"
                             >
                               <Play className="h-4 w-4 fill-current" />
                               Watch Trailer
@@ -130,10 +132,10 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
                               type="button"
                               onClick={() => onToggleLibrary(game)}
                               aria-label={inLibrary ? 'Hapus dari My Library' : 'Simpan ke My Library'}
-                              className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border backdrop-blur-md transition ${
+                              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition ${
                                 inLibrary
-                                  ? 'border-rose-500 bg-rose-500/20 text-rose-400'
-                                  : 'border-white/25 bg-white/10 text-white hover:border-white'
+                                  ? 'border-rose-500 bg-rose-500/25 text-rose-400'
+                                  : 'border-white/25 bg-obsidian/65 text-white hover:border-white'
                               }`}
                             >
                               <Heart className={`h-4 w-4 ${inLibrary ? 'fill-current' : ''}`} />
@@ -149,14 +151,13 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
           })}
         </Swiper>
 
-        {/* Carousel Prev/Next Controls */}
         {!playingTrailerId && (
-          <div className="absolute bottom-6 right-6 z-20 hidden items-center gap-2 sm:flex">
+          <div className="absolute bottom-5 right-5 z-20 hidden items-center gap-2 sm:flex">
             <button
               type="button"
               onClick={() => swiperRef.current?.slidePrev()}
               aria-label="Slide sebelumnya"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-white backdrop-blur-md transition hover:border-cyanpop hover:text-cyanpop"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-obsidian/75 text-white backdrop-blur-md transition hover:border-cgpurple hover:bg-cgpurple"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -164,7 +165,7 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
               type="button"
               onClick={() => swiperRef.current?.slideNext()}
               aria-label="Slide berikutnya"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-white backdrop-blur-md transition hover:border-cyanpop hover:text-cyanpop"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-obsidian/75 text-white backdrop-blur-md transition hover:border-cgpurple hover:bg-cgpurple"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -172,9 +173,9 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
         )}
       </div>
 
-      {/* Epic-Style Right Vertical Selector List (Desktop xl+) */}
-      <div className="hidden flex-col gap-2.5 xl:col-span-3 xl:flex">
-        {games.map((game, idx) => {
+      {/* CrazyGames-Style 2x2 Visual Tile Mosaic Picker (Desktop xl+) */}
+      <div className="hidden grid-cols-2 gap-3 xl:col-span-4 xl:grid">
+        {games.slice(0, 4).map((game, idx) => {
           const isCurrent = activeIdx === idx;
           return (
             <button
@@ -184,22 +185,26 @@ export default function GameSwiper({ games, libraryIds, onToggleLibrary, onAddTo
                 setPlayingTrailerId(null);
                 swiperRef.current?.slideToLoop(idx);
               }}
-              className={`group flex flex-1 items-center gap-3 rounded-2xl border p-3 text-left transition ${
+              className={`group relative overflow-hidden rounded-2xl border text-left transition ${
                 isCurrent
-                  ? 'border-cyanpop/50 bg-elevated text-white'
-                  : 'border-white/[0.06] bg-panel text-zinc-400 hover:border-white/15 hover:text-white'
+                  ? 'border-cgpurple ring-2 ring-cgpurple/50'
+                  : 'border-white/[0.08] hover:border-cgpurple/70'
               }`}
             >
               <img
                 src={game.img}
                 alt={game.title}
-                className="h-16 w-24 shrink-0 rounded-xl object-cover"
+                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
               />
-              <div className="min-w-0 flex-1">
-                <p className="line-clamp-2 text-xs font-bold leading-snug text-white">
-                  {game.title}
-                </p>
-                <p className="mt-1 font-mono text-[11px] text-cyanpop tabular-nums">
+              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/30 to-transparent" />
+              {game.discount > 0 && (
+                <span className="absolute left-2.5 top-2.5 rounded-md bg-cgpurple px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                  -{Math.round(game.discount * 100)}%
+                </span>
+              )}
+              <div className="absolute inset-x-0 bottom-0 p-3">
+                <p className="line-clamp-1 text-xs font-bold text-white">{game.title}</p>
+                <p className="mt-0.5 font-mono text-[11px] font-semibold text-cglight tabular-nums">
                   {formatRp(getFinalPrice(game))}
                 </p>
               </div>

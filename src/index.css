@@ -4,14 +4,24 @@
 
 @layer base {
   html {
-    background-color: #101014;
-    color: #F4F4F5;
+    background-color: #0C0D14;
+    color: #F4F5FA;
     scroll-behavior: smooth;
   }
 
+  body {
+    font-family: "Albert Sans", system-ui, -apple-system, sans-serif;
+    caret-color: #8668FF;
+  }
+
   ::selection {
-    background-color: #26BBFF;
-    color: #101014;
+    background-color: #6842FF;
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8668FF;
+    outline-offset: 2px;
   }
 }
 
@@ -22,7 +32,7 @@
 @keyframes sectionEnter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -31,7 +41,18 @@
 }
 
 .section-enter {
-  animation: sectionEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sectionEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* CrazyGames-inspired crisp tile hover ring */
+.cg-tile {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cg-tile:hover {
+  transform: translateY(-3px);
+  border-color: #6842FF;
+  box-shadow: 0 12px 28px -8px rgba(104, 66, 255, 0.35);
 }
 
 ::-webkit-scrollbar {
@@ -39,12 +60,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #101014;
+  background: #0C0D14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2C2C34;
+  background: #2B2E42;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3F3F4A;
+  background: #6842FF;
 }

@@ -4,10 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: "#101014",
-        panel: "#18181C",
-        elevated: "#202026",
-        cyanpop: "#26BBFF",
+        obsidian: "#0C0D14",
+        navbg: "#13141E",
+        panel: "#1B1D2B",
+        elevated: "#232638",
+        cgpurple: "#6842FF",
+        cglight: "#8668FF",
       },
       fontFamily: {
         display: ['"Barlow Condensed"', "system-ui", "sans-serif"],
